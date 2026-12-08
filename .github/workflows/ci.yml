@@ -1,0 +1,26 @@
+name: ci-model-pipeline
+on: [push, workflow_dispatch]
+
+jobs:
+  quality-gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install pandas numpy scikit-learn joblib
+      - name: Data schema & integrity tests
+        run: python tests/test_data_quality.py
+      - name: Model quality gates (regression detection)
+        run: python quality_gates.py
+
+  drift-check:
+    runs-on: ubuntu-latest
+    needs: quality-gates
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install pandas numpy scikit-learn joblib
+      - name: Drift monitoring on incoming batch
+        run: python monitor_drift.py

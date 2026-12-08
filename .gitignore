@@ -1,0 +1,19 @@
+# COM774 CW2 - SLA breach early-warning MLOps project
+#
+# Data files (NOT committed to git - download from Blackboard):
+#   data/incident_event_log.csv         (clean log from CW1)
+#   data/dirty_incident_simulated.csv   (dirty log, used as simulated incoming batch)
+#
+# Data/, models and MLflow db are gitignored.
+
+--- ignore line ---
+
+data/
+models/
+mlflow.db
+mlruns/
+monitoring/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
