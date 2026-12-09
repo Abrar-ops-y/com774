@@ -18,7 +18,7 @@ def psi(expected, actual, bins=10):
 def main():
     dirty = pd.read_csv(DIRTY, low_memory=False)
     raw_rows = len(dirty)
-    df = tp.load(DIRTY)  # same cleaning as training = "ingestion normalisation"
+    df = tp.load(DIRTY)  # same cleaning as traini = "ingestion normalisation"
     cleaned_rows = len(df)
 
     report = {"rows_in": raw_rows, "rows_after_cleaning": cleaned_rows,
